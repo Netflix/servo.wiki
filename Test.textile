@@ -23,6 +23,17 @@ function foo()
      SyntaxHighlighter.all()
 </script>
 
+<script type="syntaxhighlighter" class="brush: js"><![CDATA[
+  /**
+   * SyntaxHighlighter
+   */
+  function foo()
+  {
+      if (counter <= 10)
+          return;
+      // it works!
+  }
+]]></script>
 
 <img src=https://github.com/Netflix/servo/wiki/evil_monkey.jpg>
 <img src=evil_monkey.jpg>
