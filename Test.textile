@@ -1,39 +1,5 @@
-<!-- Include required JS files -->
-<script type="text/javascript" src="js/sh/shCore.js"></script>
- 
-<!--
-    At least one brush, here we choose JS. You need to include a brush for every
-    language you want to highlight
--->
-<script type="text/javascript" src="css/sh/brushes/shBrushJScript.js"></script>
- 
-<!-- Include *at least* the core style and default theme -->
-<link href="css/sh/shCore.css" rel="stylesheet" type="text/css" />
-<link href="css/sh/shThemeDefault.css" rel="stylesheet" type="text/css" />
- 
-<!-- You also need to add some content to highlight, but that is covered elsewhere. -->
-<pre class="brush: js">
-function foo()
-{
-}
-</pre>
- 
-<!-- Finally, to actually run the highlighter, you need to include this JS on your page -->
-<script type="text/javascript">
-     SyntaxHighlighter.all()
-</script>
-
-<script type="syntaxhighlighter" class="brush: js"><![CDATA[
-  /**
-   * SyntaxHighlighter
-   */
-  function foo()
-  {
-      if (counter <= 10)
-          return;
-      // it works!
-  }
-]]></script>
-
-<img src=https://github.com/Netflix/servo/wiki/evil_monkey.jpg>
-<img src=evil_monkey.jpg>
+```java
+    public String getFoo(){
+        return foo;
+    }
+```
