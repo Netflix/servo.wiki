@@ -1,5 +1,0 @@
-```java
-    public String getFoo(){
-        return foo;
-    }
-```
