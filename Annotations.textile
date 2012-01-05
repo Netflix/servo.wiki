@@ -1,4 +1,4 @@
-h1. Monitor
+h2. Monitor
 
 |_. Keys |_. Type |_. Description |
 | name | String |
@@ -12,13 +12,13 @@ h1. Monitor
          tags={})
 ```
 
-h1. MonitorId
+h2. MonitorId
 
 ```java
 Sample
 ```
 
-h1. MonitorTags
+h2. MonitorTags
 
 ```java
 Sample
