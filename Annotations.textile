@@ -1,1 +1,25 @@
-Annotations
+h1. Monitor
+
+|_. Keys |_. Type |_. Description |
+| name | String |
+| description | String |
+| type | Enum (DataSourceType) |
+| tags | String[] |
+
+```java
+@Monitor(name="UpdateCount", type= DataSourceType.COUNTER,
+         description="Total number of times update has been called on the wrapped observer."
+         tags={})
+```
+
+h1. MonitorId
+
+```java
+Sample
+```
+
+h1. MonitorTags
+
+```java
+Sample
+```
