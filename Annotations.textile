@@ -1,25 +1,32 @@
-h2. Monitor
+h2. @Monitor
+
+Used to identify a field or method in your application that you want to monitor using JMX, and possibly publish to other systems.
 
 |_. Keys |_. Type |_. Description |
-| name | String |
-| description | String |
-| type | Enum (DataSourceType) |
-| tags | String[] |
+| name | String | A name for what you are monitoring. |
+| description | String | A description of what the monitor does. |
+| type | Enum (DataSourceType) | The type of data that will be collected. |
+| tags | String[] | An array of key, value pairs to help identify and filter this monitor.  Format is key=value everything before the first "=" will be parsed as the key. |
 
 ```java
 @Monitor(name="UpdateCount", type= DataSourceType.COUNTER,
          description="Total number of times update has been called on the wrapped observer."
          tags={})
+protected final AtomicInteger updateCount = new AtomicInteger(0);
 ```
 
-h2. MonitorId
+h2. @MonitorId
 
 ```java
-Sample
+@MonitorId
+protected final String name;
 ```
 
-h2. MonitorTags
+h2. @MonitorTags
+
+A method of field that is of the type List<Tag>.  This allows you to dynamically set tags inside your code.
 
 ```java
-Sample
+@MonitorTags
+
 ```
