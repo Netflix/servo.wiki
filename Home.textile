@@ -3,11 +3,3 @@ servo v. : WATCH OVER
 
 Latin.
 
-* "Overview":wiki/Overview
-* "Getting Started Guide":wiki/Getting-Started
-** "Sample Code":https://github.com/Netflix/servo/tree/master/servo-core/src/sample
-* Docs
-** "Annotations":wiki/Annotations
-** "JMX":wiki/JMX
-** "Cloud Watch Support":wiki/Cloud-Watch-Support
-* Contributing
