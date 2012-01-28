@@ -5,7 +5,7 @@ Used to identify a field or method in your application that you want to monitor 
 |_. Keys |_. Type |_. Description |
 | name | String | A name for what you are monitoring. |
 | description | String | A description of what the monitor does. |
-| type | Enum (DataSourceType) | The type of data that will be collected. |
+| type | Enum (DataSourceType) | The type of com.netflix.autoscaling.tools.data that will be collected. |
 | tags | String[] | An array of key, value pairs to help identify and filter this monitor.  Format is key=value everything before the first "=" will be parsed as the key. |
 
 ```java
