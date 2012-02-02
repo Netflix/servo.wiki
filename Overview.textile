@@ -81,8 +81,8 @@ h2. Steps for Setting up Monitors on Your Code
 # Annotate with @Monitor at the method or field level and optionally annotate with @MonitorId if you'd like to dynamically further qualify by instance otherwise, we will override conflicting registrations with the same dataSourceName. Example:
 
 "Code":https://github.com/Netflix/servo/blob/master/servo-core/src/sample/java/com/netflix/servo/sample/SimpleSample.java
-<pre>
-<code>
+
+```java
 // The name of the resource pool.
 @MonitorId
 private String _poolName = null;
@@ -112,8 +112,7 @@ public void shutdown() {
  MonitorRegistry.getInstance().unRegisterObject(this);
  …
 }
-</code>
-</pre>
+```
 
 # *That's it.*
 
@@ -132,15 +131,14 @@ h1. JMX in the Cloud
 
 We're currently using 7500 as the RMI registry port, but since the RMI transport layer opens dynamic socket connections between the client and the server to facilitate communication this doesn't work in [the Amazon cloud|http://go/cloud] since ports are all blocked by default.
 
-* *Note* : If you're running on [the Amazon cloud|http://go/cloud], a workaround is in [{{platform.jar}}|http://go/cloud] to fix the port at 7500 (same as RMI registry port) to export the remote objects on. Also since [the Amazon cloud|http://go/cloud] uses a NAT device for resolving external IP addresses, we also automatically set the {{java.rmi.server.hostname}} as well.
-* So for [the Amazon cloud|http://go/cloud] — we'll need to remove {{?Dcom.sun.management.jmxremote ?Dcom.sun.management.jmxremote.port=7500}} from {{setenv.sh}}.
+* *Note* : If you're running on the Amazon cloud, a workaround is needed to fix the port at 7500 (same as RMI registry port) to export the remote objects on. Also since the Amazon cloud uses a NAT device for resolving external IP addresses, we also automatically set the {{java.rmi.server.hostname}} as well.
+* So for the Amazon cloud — we'll need to remove {{?Dcom.sun.management.jmxremote ?Dcom.sun.management.jmxremote.port=7500}} from {{setenv.sh}}.
 
 h2. Sample Code for Querying JMX for the Curious
 
 Quick and dirty code snippet to dynamically get a list of what to monitor:
 
-<pre>
-<code>
+```java
 public class JMXClientTest {
     public static void main(String[] args) {
 
@@ -191,5 +189,4 @@ public class JMXClientTest {
         }
     }
 }
-</code>
-</pre>
+```
