@@ -1,9 +1,9 @@
-* "Overview":wiki/Overview
-* "Getting Started Guide":wiki/Getting-Started
+* "Overview":https://github.com/Netflix/servo/wiki/Overview
+* "Getting Started Guide":https://github.com/Netflix/servo/wiki/Getting-Started
 ** "Sample Code":https://github.com/Netflix/servo/tree/master/servo-core/src/sample
 * Docs
 ** "JavaDoc":http://netflix.github.com/servo/javadoc/
-** "Annotations":wiki/Annotations
-** "JMX":wiki/JMX
-** "Cloud Watch Support":wiki/Cloud-Watch-Support
+** "Annotations":https://github.com/Netflix/servo/wiki/Annotations
+** "JMX":https://github.com/Netflix/servo/wiki/JMX
+** "Cloud Watch Support":https://github.com/Netflix/servo/wiki/Cloud-Watch-Support
 * Contributing
