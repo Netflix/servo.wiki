@@ -1,4 +1,4 @@
-Our goal is to provide and simple and easy, standard interface for publishing and monitoring application metrics in Java.  Both in "Amazon":http://aws.amazon.com, other clouds and private data centers. This has already been implemented inside of Netflix and most of our applications currently use it.
+Our goal is to provide a simple and easy, standard interface for publishing and monitoring application metrics in Java.  Both in "Amazon":http://aws.amazon.com, other clouds and private data centers. This has already been implemented inside of Netflix and most of our applications currently use it.
 
 h1. Goals
 
@@ -13,7 +13,7 @@ h1. Approach
 
 * Use "Annotations":https://github.com/Netflix/servo/wiki/Annotations to set monitors (and other meta com.netflix.autoscaling.tools.data)
 * Use "RDDTool":http://oss.oetiker.ch/rrdtool semantics (for trending com.netflix.autoscaling.tools.data) — open-source standard, high-performance com.netflix.autoscaling.tools.data logging and graphing system for time-series com.netflix.autoscaling.tools.data.
-* All monitors will be available as MBeans under a well-known domain name: {{com.netflix.MonitoredResources:\*}}.
+* All monitors will be available as MBeans under a well-known domain name: {{com.netflix.servo:\*}}.
 * Monitoring/alerting systems will use JMX to query this com.netflix.autoscaling.tools.data.
 
 h2. Definitions / Conventions
