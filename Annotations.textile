@@ -24,7 +24,7 @@ protected final String name;
 
 h2. @MonitorTags
 
-A method of field that is of the type List<Tag>.  This allows you to dynamically set tags inside your code.
+A method of field that is of the type TagList.  This allows you to dynamically set tags inside your code.
 
 ```java
 @MonitorTags
