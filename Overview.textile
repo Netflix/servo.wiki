@@ -26,6 +26,7 @@ public class Server {
 
     @Monitor(name="BytesIn", type=COUNTER)
     private AtomicLong bytesIn = new AtomicLong(0L);
+
     @Monitor(name="BytesOut", type=COUNTER)
     private AtomicLong bytesOut = new AtomicLong(0L);
 
