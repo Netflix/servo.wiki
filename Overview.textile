@@ -1,192 +1,163 @@
-Our goal is to provide a simple and easy, standard interface for publishing and monitoring application metrics in Java.  Both in "Amazon":http://aws.amazon.com, other clouds and private data centers. This has already been implemented inside of Netflix and most of our applications currently use it.
+Our goal is to provide a simple interface for exposing and publishing application metrics in Java. The primary requirements are:
 
-h1. Goals
+* *Leverage JMX*: JMX is the standard monitoring interface for Java and can be queried by many existing tools.
+* *Keep it simple*: It should be trivial to expose metrics and publish metrics without having to write lots of code such as "MBean interfaces":http://docs.oracle.com/javase/tutorial/jmx/mbeans/standard.html.
+* *Flexible publishing*: Once metrics are exposed, it should be easy to regularly poll the metrics and make them available for internal reporting systems, logs, and services like "Amazon's CloudWatch":http://aws.amazon.com/cloudwatch/.
 
-* *Leverage JMX*  — since it's the standard for Java applications and lots of existing tools already integrate with JMX
-* *Keep it simple*  — we shouldn't have to write lots of code (e.g. writing XMBean interfaces and implementing them)
-* *Make it easy to add new monitors*  — should be dynamically driven (e.g. no need for tickets and operational intervention)
-* *Integrated common monitoring solutions* :
-** Provide application developers a way to specify the graph type for trending purposes
-** Provide application developers a way to specify min/max thresholds for alerting purposes (Note: This is not currently supported by our alerting backend systems yet)
+This has already been implemented inside of Netflix and most of our applications currently use it.
 
-h1. Approach
+h1. JMX
 
-* Use "Annotations":https://github.com/Netflix/servo/wiki/Annotations to set monitors (and other meta com.netflix.autoscaling.tools.data)
-* Use "RDDTool":http://oss.oetiker.ch/rrdtool semantics (for trending com.netflix.autoscaling.tools.data) — open-source standard, high-performance com.netflix.autoscaling.tools.data logging and graphing system for time-series com.netflix.autoscaling.tools.data.
-* All monitors will be available as MBeans under a well-known domain name: {{com.netflix.servo:\*}}.
-* Monitoring/alerting systems will use JMX to query this com.netflix.autoscaling.tools.data.
-
-h2. Definitions / Conventions
-* *DataSourceName*
-** name of the monitor (e.g. datapoint name)
-* *DataSourceType*
-** type of monitor; the following are the currently supported types:
-
-"Code":https://github.com/Netflix/servo/blob/master/servo-core/src/main/java/com/netflix/servo/annotations/DataSourceType.java
+To give you an idea of how much work is involved to expose metrics to JMX using servo, here is an example of a simple server class with a few metrics:
 
 ```java
-/**
- * Data source types that are supported.
- *
- * @author gkim
- */
-public enum DataSourceType {
-    /**
-     * GAUGE does not save the rate of change. The value measured at a point
-     * in time is stored. Examples are: CPU, memory, and disk usage
-     */
-    GAUGE,
+public class Server {
+    @MonitorId
+    private final String id;
 
-    /**
-     * COUNTER will save the rate of change of the value over a step period.
-     * This assumes that the value is always increasing (the difference between
-     * the current and the previous value is greater than 0).
-     */
-    COUNTER,
+    @Monitor(name="Status", type=INFORMATIONAL)
+    private AtomicReference<String> status = new AtomicReference<String>("UP");
 
-    /**
-     * Not part of RRD DST, but useful for debugging. This will not be monitoring
-     * by the NOC.
-     */
-    INFORMATIONAL;
-}
-```
-h2. JMX
+    @Monitor(name="CurrentConnections", type=GAUGE)
+    private AtomicInteger currentConnections = new AtomicInteger(0);
 
-h3. ObjectName is created using the following rule:
+    @Monitor(name="TotalConnections", type=COUNTER)
+    private AtomicInteger totalConnections = new AtomicInteger(0);
 
-* com.netflix.MonitoredResources:type=[PLATFORM_|PDCLOUDMIG:_ APPLICATION],name=_classname_ [PDCLOUDMIG:,instance=_mon-id_ ]
+    @Monitor(name="BytesIn", type=COUNTER)
+    private AtomicLong bytesIn = new AtomicLong(0L);
+    @Monitor(name="BytesOut", type=COUNTER)
+    private AtomicLong bytesOut = new AtomicLong(0L);
 
-** _classname_  = _XXX_ .class.getSimpleName( ) of the target class
-** _mon-id_ =value of field annotated with @MonitorId
-** Adds {{instance}} only if it finds {{@MonitorId}} in the class (this is a way to differentiate multiple instances of the same class)
+    public Server(String id) {
+        this.id = id;
+    }
 
-h3. Valid characters for DataSourceName and MonitorId
-
-These are the allowed characters that you can have in the DataSourceName and MonitorIds.
-
-* *alphanumeric* [A–Za–z0–9]
-* *underscore*  '_'
-* *hyphen*  '-'
-* *period*  '.'
-
-h3. MBean
-
-* uses Open MBean — MBean where the types of attributes and of operation parameters and return values are basic, predefined Java classes. This facilitates operation with remote management programs that do not necessarily have access to application-specific types.
-** doc: [http://download.oracle.com/javase/6/docs/api/index.html?javax/management/openmbean/package-summary.html]
-
-h2. Steps for Setting up Monitors on Your Code
-
-# If you are running in the cloud you'll need to remove *-Dcom.sun.management.jmxremote* and *-Dcom.sun.management.jmxremote.port=7500* from _setenv.sh_, otherwise you won't be able to connect to the JMX port from outside EC2. An explanation of why is documented in the Appendix below.
-# Annotate with @Monitor at the method or field level and optionally annotate with @MonitorId if you'd like to dynamically further qualify by instance otherwise, we will override conflicting registrations with the same dataSourceName. Example:
-
-"Code":https://github.com/Netflix/servo/blob/master/servo-core/src/sample/java/com/netflix/servo/sample/SimpleSample.java
-
-```java
-// The name of the resource pool.
-@MonitorId
-private String _poolName = null;
-
-@Monitor(dataSourceName="NumOfInvalidResources",type=DataSourceType.GAUGE)
-private volatile int _numOfInvalidResources;
-…
-
-@Monitor(dataSourceName="NumOfAvailableResources", type=DataSourceType.GAUGE)
-public int getObjectsAvailable() { return _availableResourcePool.size(); }
-
-@Monitor(dataSourceName="NumOfInUseResources", type=DataSourceType.GAUGE)
-public int getObjectsInUse() { return (_borrowedResourcesTable!=null ?_borrowedResourcesTable.size():0); }
-
-@Monitor(dataSourceName="MachineStatus", type=DataSourceType.BOOLEAN, expectedValue="UP")
-private Status status = Status.UP;{code}
-# *Register with the* {{*MonitorRegistry* }}*. Example:* {code}public ResourceX() {
- …
- //This is all you need to do in order to register your object
- MonitorRegistry.getInstance().registerObject(this);
- …
-}
-
-public void shutdown() {
- …
- //Best practice to cleanup here
- MonitorRegistry.getInstance().unRegisterObject(this);
- …
+    // ...
 }
 ```
 
-# *That's it.*
+Once you have a class with annotated metrics, you must register a particular instance of it with a registry:
 
-* How it'll look on JConsole:
-ScreenShot Needed
+```java
+Server s1 = new Server("s1");
+DefaultMonitorRegistry.getInstance().registerObject(s1);
+```
+
+For complete code see the provided examples. 
+
+h2. Annotations
+
+There are three annotations that can be used to mark up a class:
+
+* *MonitorId*: A unique id for a given instance. This annotation is optional, but must be used if you want to have multiple instances of a class registered. The id will be added to the object name to allow users to identify a particular instance in JMX.
+ * *MonitorTags*: Indicates a set of tags that should be added to all annotated fields in the class. Like MonitorId it can be set when an instance is created to allow for dynamic tags where tags provided in the Monitor annotation can only be set at compile time.
+* *Monitor*: This is the annotation that is used on a field or method to indicate that the value should be exposed. These values will be collected from a background thread so you should take care that the access is thread-safe. If the data source type is GAUGE or COUNTER the value must be numeric. Annotated methods should be fast and avoid potentially costly operations such as IO so that data can be collected reliably.
+
+h2. Data Source Types
+
+* *GAUGE*: A gauge is a numeric value that can be sampled and reported as is, for example, the number of clients that are currently connected to a server.
+* *COUNTER*: A counter is a numeric value that gets incremented when some event, such as a client connecting to a server, occurs. When reported to monitoring systems, a counter will typically be converted to a rate of change by comparing two samples. Counter values should be monotonically increasing.
+* *INFORMATIONAL*: An informational value is for non-numeric data that might be useful to view in JMX, but will not be reported to monitoring systems.
+
+h2. Monitor Registry
+
+A monitor registry is used to keep track of objects that should be monitored. Unless an instance is registered it will not be viewable in JMX. Two registry implementations are provided:
+
+* *DefaultMonitorRegistry*: A singleton that forwards all calls to another registry class. The registry class used can be customized by setting the system property `com.netflix.servo.DefaultMonitorRegistry.registryClass`. By default a JmxMonitorRegistry will be used.
+* *JmxMonitorRegistry*: Registry that exports objects to JMX.
+
+h2. JMX Model
+
+When using the JmxMonitorRegistry the metrics will be registered with a domain name of `com.netflix.servo.jmx.MonitoredResource` and will have the following key properties:
+
+* *class*: The canonical class name of the annotated object.
+* *instance*: Optional, will be set to the MonitorId if one is specified on the object.
+* *field*: For each object there will be two fields: metadata and value. Metadata is a compound type with the information from the annotation. Value is a simple type showing the current value of the annotated field or method. 
+
+We chose to separate the metadata and value for two reasons:
+
+# Many tools work better for simple types, for example, you can double click on a simple type in VisualVM to get a graph of the value over time.
+# We wanted to be able to filter metrics based on the metadata without invoking the annotated method. This can be important if an annotated method is poorly implemented and needs to be ignored so it does not impact the collection of other metrics.
+
+h2. Viewing
+
+Screenshot of visual vm
+
+h2. Testing
+
+Unfortunately the requirements for the servo annotations cannot be checked at compile time. However, there is a simple way to check if an instance is valid that can be used in test cases, for example:
+
+```java
+@Test
+public void testRouterAnnotations() {
+    AnnotationUtils.validate(new Server("s1"));
+}
+```
+
+h1. Publishing
+
+Once metrics are registered, they can be polled and published to various sources. The servo library provides three main interfaces for collecting and publishing data:
+
+* *MetricObserver*: An observer is a class that accepts updates to the metric values. Implementations are provided for keeping samples in memory, exporting to files, and exporting to CloudWatch.
+* *MetricPoller*: A poller provides a way to collect metrics from a given source. Implementations are provided for querying metrics associated with a monitor registry and arbitrary metrics exposed to JMX.
+* *MetricFilter*: Filters are used to restrict the set of metrics that are polled. The filter is passed in to the poll method call so that metrics that can be expensive to collect, will be ignored as soon as possible. Implementations are provided for filtering based on a regular expression and prefixes such as package names.
 
 
-h1. Integration with Monitoring/Alerting Systems
+Here is an example for how to collect all metrics from the DefaultMonitorRegistry once a minute and record them to a local file:
+
+```java
+PollScheduler scheduler = PollScheduler.getInstance();
+scheduler.start();
+
+MetricObserver fileObserver = new FileMetricObserver("stats", directory);
+MetricObserver transform = new CounterToRateMetricTransform(
+    fileObserver, 2, TimeUnit.MINUTES);
+PollRunnable task = new PollRunnable(
+    new MonitorRegistryMetricPoller(),
+    BasicMetricFilter.MATCH_ALL,
+    transform);
+scheduler.addPoller(task, 1, TimeUnit.MINUTES);
+```
+
+h2. Polling
+
+To publish data, a poller class is called at a regular interval and the data is passed on to an observer. 
+
+* *MonitorRegistryMetricPoller*: Fetches metrics from a monitor registry.
+* *JmxMetricPoller*: Fetches arbitrary data from JMX such as "Java Platform MBeans":http://docs.oracle.com/javase/6/docs/technotes/guides/management/mxbeans.html or MBeans from a container such as Tomcat.
+
+To collect JMX metrics you just need to create a JmxMetricPoller instance with an appropriate "ObjectName pattern":http://docs.oracle.com/javase/6/docs/api/javax/management/ObjectName.html and a filter that is used to select the counters. The poller will try to match all values with simple numeric types. Boolean data will also be collected and recorded as a 1 if the value is true and 0 if the value is false. The poller will try to recursively search CompositeType values to extract numeric data. The returned metrics will have the following tags:
+
+* *JmxDomain*: Domain used in the object name.
+* *Jmx.$\{propKey\}*: For each property in the object name a tag will be created. The tag key will be the same as the property key with a prefix of `Jmx.` and the value is the property value.
+* *JmxCompositePath*: For CompositeType:http://docs.oracle.com/javase/6/docs/api/javax/management/openmbean/CompositeType.html objects this tag is added to indicate the precise value that was extracted. The path is just the key name at each level joined with a period.
+
+h2. Filtering
+
+Filtering is used select the precise set of metrics that you want sent to different observers. For example, it may be useful to have many metrics exposed in JMX, but you only want to publish a small subset to and external system like CloudWatch that charges per metric. The following filter implementations are provided:
+
+* *BasicMetricFilter*: A simple filter that always returns true or false. 
+* *PrefixMetricFilter*: A filter that will delegate to a sub-filter based on the longest matching prefix for a given tag value. This can be useful for filtering based on class names, for example filtering out all metrics from a given package.
+* *RegexMetricFilter*: A filter that checks if a tag value matches a regular expression.
+
+h2. Converting Counter Values to Rates
+
+Typically the current value of a counter is not very useful, what is important is how the value changes within a given period of time. Servo provides a transform class to convert counter values into a rate per second before the value is passed on to a downstream observer. The rate is calculated by comparing two samples of a given metric and looking at the delta. Since two samples are needed to calculate the rate, no value for a metric will be sent to the wrapped observer until a second sample arrives. If a given metric is not updated within a given heartbeat interval, the previous cached value for the counter will be dropped such that if a new sample comes in it will be treated as the first sample for that metric. The heartbeat should typically be some small multiple of the sampling interval.
+
+Counters should be monotonically increasing values. If a counter value decreases from one sample to the next, then we will assume the counter value was reset and send a rate of 0. This is similar to the RRD concept of type DERIVE with a minimum of 0.
 
 h2. CloudWatch
 
-h3. Setting up alerts in CloudWatch
+h1. Examples
 
+Complete examples are provided as part of the source, see:
 
-h1. JMX in the Cloud
+* Core examples
+* CloudWatch examples
 
-We're currently using 7500 as the RMI registry port, but since the RMI transport layer opens dynamic socket connections between the client and the server to facilitate communication this doesn't work in [the Amazon cloud|http://go/cloud] since ports are all blocked by default.
+You can easily run the examples using maven, for example to run BasicExample:
 
-* *Note* : If you're running on the Amazon cloud, a workaround is needed to fix the port at 7500 (same as RMI registry port) to export the remote objects on. Also since the Amazon cloud uses a NAT device for resolving external IP addresses, we also automatically set the {{java.rmi.server.hostname}} as well.
-* So for the Amazon cloud — we'll need to remove {{?Dcom.sun.management.jmxremote ?Dcom.sun.management.jmxremote.port=7500}} from {{setenv.sh}}.
-
-h2. Sample Code for Querying JMX for the Curious
-
-Quick and dirty code snippet to dynamically get a list of what to monitor:
-
-```java
-public class JMXClientTest {
-    public static void main(String[] args) {
-
-        try{
-            if(args.length <  2) {
-                System.out.println("Usage: java JMXClientTest <host> <port>");
-                System.exit(1);
-            }
-            String host = args[0];
-            String port = args[1];
-
-            System.out.println("All currently registered MonitoredResources:");
-
-            String jmxURL = "service:jmx:rmi://"+host + ":" + port +"/jndi/rmi://" + host + ":" + port + "/jmxrmi";
-
-            MBeanServerConnection connection = JMXConnectorFactory.connect(new JMXServiceURL(jmxURL),
-                    null).getMBeanServerConnection();
-
-            ObjectName pattern = new ObjectName("com.netflix.MonitoredResources:*");
-            Set<ObjectName> objNames = connection.queryNames(pattern, null);
-
-            for(ObjectName objName : objNames) {
-
-                System.out.println("\tObjectName: " + objName.toString());
-
-                MBeanAttributeInfo[] attrs = connection.getMBeanInfo(objName).getAttributes();
-                if(attrs != null) {
-                    String attrStrings[] = new String[attrs.length];
-                    for (int i = 0; i < attrStrings.length; i++) {
-                        attrStrings[i] = attrs[i].getName();
-                    }
-                    AttributeList list = connection.getAttributes(objName, attrStrings);
-
-                    for(Attribute a : list.asList() ) {
-                        System.out.println("\t\t" + a.getName() + ": ");
-                        if(a.getValue() instanceof CompositeDataSupport) {
-                            CompositeDataSupport compositeData =(CompositeDataSupport) a.getValue();
-                            CompositeType compositeType = compositeData.getCompositeType();
-                            for(Object key : compositeType.keySet()){
-                                System.out.println("\t\t\t" + key + " => " + compositeData.get((String)key));
-                            }
-                        }
-                    }
-                }
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-}
+```
+$ mvn exec:java -Dexec.mainClass=com.netflix.servo.examples.BasicExample
 ```
