@@ -1,16 +1,16 @@
 h2. @Monitor
 
-Used to identify a field or method in your application that you want to monitor using JMX, and possibly publish to other systems.
+Indicates a field or method should be collected for monitoring. The attributes annotated should be thread-safe for access by a background thread. If a method is annotated it should be inexpensive and avoid any potentially costly operations such as IO and networking. Expect that the fields will be polled frequently and cache values that require expensive computation rather than computing them inline.
 
 |_. Keys |_. Type |_. Description |
 | name | String | A name for what you are monitoring. |
 | description | String | A description of what the monitor does. |
-| type | Enum (DataSourceType) | The type of com.netflix.autoscaling.tools.data that will be collected. |
+| type | Enum (DataSourceType) | The type for the value. The three supported types are GAUGE, COUNTER, and INFORMATIONAL. All metrics should be either GAUGE or COUNTER, other non-numeric values that might be useful for debugging should be INFORMATIONAL. A gauge is a numeric value that can be sampled to get the current value. A counter is a non-decreasing numeric type that can be converted into a rate of change for a given period by comparing multiple samples. |
 | tags | String[] | An array of key, value pairs to help identify and filter this monitor.  Format is key=value everything before the first "=" will be parsed as the key. |
 
 ```java
 @Monitor(name="UpdateCount", type= DataSourceType.COUNTER,
-         description="Total number of times update has been called on the wrapped observer."
+         description="Total number of update operations."
          tags={})
 protected final AtomicInteger updateCount = new AtomicInteger(0);
 ```
