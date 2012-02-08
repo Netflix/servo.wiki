@@ -136,7 +136,7 @@ To collect JMX metrics you just need to create a JmxMetricPoller instance with a
 
 h2. Filtering
 
-Filtering is used select the precise set of metrics that you want sent to different observers. For example, it may be useful to have many metrics exposed in JMX, but you only want to publish a small subset to and external system like CloudWatch that charges per metric. The following filter implementations are provided:
+Filtering is used select the precise set of metrics that you want sent to different observers. For example, it may be useful to have many metrics exposed in JMX, but you only want to publish a small subset to an external system like CloudWatch that charges per metric. The following filter implementations are provided:
 
 * *BasicMetricFilter*: A simple filter that always returns true or false. 
 * *PrefixMetricFilter*: A filter that will delegate to a sub-filter based on the longest matching prefix for a given tag value. This can be useful for filtering based on class names, for example filtering out all metrics from a given package.
