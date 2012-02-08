@@ -83,7 +83,9 @@ We chose to separate the metadata and value for two reasons:
 
 h2. Viewing
 
-Screenshot of visual vm
+Metrics can be viewed using tools for accessing JMX data like "VisualVM":http://visualvm.java.net/:
+
+
 
 h2. Testing
 
