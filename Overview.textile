@@ -123,12 +123,21 @@ PollRunnable task = new PollRunnable(
 scheduler.addPoller(task, 1, TimeUnit.MINUTES);
 ```
 
-h2. Polling
+h2. Observers
+
+An observer is a class that receives metric updates at a regular interval. The following observer implementations are provided in the core library:
+
+* *MemoryMetricObserver*: Keeps the last N updates in memory. Useful for debugging and test cases where you want to check that the correct set of metrics were published.
+* *FileMetricObserver*: Stores updates to files on disk. This can be used as an easy way to log the metric values on an instance for later analysis.
+* *AsyncMetricObserver*: Wrapper around another observer that returns immediately and sends the update to the downstream observer asynchronously in a background thread. This should be used if the downstream observer may be unreliable or slow. The behavior can be tuned by specifying a max queue size and max delivery time. If the queue fills up newer updates will overwrite older updates. The max delivery time is to ensure that an update is processed within a given window or it is dropped.
+
+h2. Pollers
 
 To publish data, a poller class is called at a regular interval and the data is passed on to an observer. 
 
 * *MonitorRegistryMetricPoller*: Fetches metrics from a monitor registry.
 * *JmxMetricPoller*: Fetches arbitrary data from JMX such as "Java Platform MBeans":http://docs.oracle.com/javase/6/docs/technotes/guides/management/mxbeans.html or MBeans from a container such as Tomcat.
+* *CompositeMetricPoller*: Wraps a set of metric pollers that should all be polled. You can control how many threads are used for collecting data from the wrapped pollers as well as place time limits to prevent a single slow poller from impacting all metrics.
 
 To collect JMX metrics you just need to create a JmxMetricPoller instance with an appropriate "ObjectName pattern":http://docs.oracle.com/javase/6/docs/api/javax/management/ObjectName.html and a filter that is used to select the counters. The poller will try to match all values with simple numeric types. Boolean data will also be collected and recorded as a 1 if the value is true and 0 if the value is false. The poller will try to recursively search CompositeType values to extract numeric data. The returned metrics will have the following tags:
 
@@ -136,7 +145,7 @@ To collect JMX metrics you just need to create a JmxMetricPoller instance with a
 * *Jmx.${propKey}*: For each property in the object name a tag will be created. The tag key will be the same as the property key with a prefix of _Jmx._ and the value is the property value.
 * *JmxCompositePath*: For "CompositeType":http://docs.oracle.com/javase/6/docs/api/javax/management/openmbean/CompositeType.html objects this tag is added to indicate the precise value that was extracted. The path is just the key name at each level joined with a period.
 
-h2. Filtering
+h2. Filters
 
 Filtering is used select the precise set of metrics that you want sent to different observers. For example, it may be useful to have many metrics exposed in JMX, but you only want to publish a small subset to an external system like CloudWatch that charges per metric. The following filter implementations are provided:
 
