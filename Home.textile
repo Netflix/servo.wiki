@@ -9,7 +9,7 @@ Our goal is to provide a simple interface for exposing and publishing applicatio
 
 This has already been implemented inside of Netflix and most of our applications currently use it.
 
-h1. JMX
+h2. JMX
 
 To give you an idea of how much work is involved to expose metrics to JMX using servo, here is an example of a simple server class with a few metrics:
 
@@ -101,7 +101,7 @@ public void testRouterAnnotations() {
 }
 ```
 
-h1. Publishing
+h2. Publishing
 
 Once metrics are registered, they can be polled and published to various sources. The servo library provides three main interfaces for collecting and publishing data:
 
@@ -174,7 +174,7 @@ MetricObserver cwObserver = new CloudWatchMetricObserver(
 // Setup filters and register with scheduler
 ```
 
-h1. Examples
+h2. Examples
 
 Complete examples are provided as part of the source, see:
 
