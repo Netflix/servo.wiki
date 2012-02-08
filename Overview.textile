@@ -132,7 +132,7 @@ To collect JMX metrics you just need to create a JmxMetricPoller instance with a
 
 * *JmxDomain*: Domain used in the object name.
 * *Jmx.${propKey}*: For each property in the object name a tag will be created. The tag key will be the same as the property key with a prefix of _Jmx._ and the value is the property value.
-* *JmxCompositePath*: For CompositeType:http://docs.oracle.com/javase/6/docs/api/javax/management/openmbean/CompositeType.html objects this tag is added to indicate the precise value that was extracted. The path is just the key name at each level joined with a period.
+* *JmxCompositePath*: For "CompositeType":http://docs.oracle.com/javase/6/docs/api/javax/management/openmbean/CompositeType.html objects this tag is added to indicate the precise value that was extracted. The path is just the key name at each level joined with a period.
 
 h2. Filtering
 
