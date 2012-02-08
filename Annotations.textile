@@ -17,6 +17,8 @@ protected final AtomicInteger updateCount = new AtomicInteger(0);
 
 h2. @MonitorId
 
+A unique id for a given instance of an object. The monitor id is used as part of the object name when registered with JMX so that a particular instance can be identified.
+
 ```java
 @MonitorId
 protected final String name;
@@ -24,9 +26,9 @@ protected final String name;
 
 h2. @MonitorTags
 
-A method of field that is of the type TagList.  This allows you to dynamically set tags inside your code.
+A method or field that is of the type TagList. This allows a set of tags to be specified dynamically when an instance is registered instead of only at compile time using the annotation.
 
 ```java
 @MonitorTags
-
+private final TagList tags;
 ```
