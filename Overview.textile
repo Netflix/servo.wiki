@@ -85,7 +85,7 @@ h2. Viewing
 
 Metrics can be viewed using tools for accessing JMX data like "VisualVM":http://visualvm.java.net/:
 
-
+!https://github.com/Netflix/servo/wiki/images/servo_visualvm.png(VisualVM screenshot)!
 
 h2. Testing
 
