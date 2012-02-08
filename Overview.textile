@@ -65,7 +65,7 @@ h2. Monitor Registry
 
 A monitor registry is used to keep track of objects that should be monitored. Unless an instance is registered it will not be viewable in JMX. Two registry implementations are provided:
 
-* *DefaultMonitorRegistry*: A singleton that forwards all calls to another registry class. The registry class used can be customized by setting the system property `com.netflix.servo.DefaultMonitorRegistry.registryClass`. By default a JmxMonitorRegistry will be used.
+* *DefaultMonitorRegistry*: A singleton that forwards all calls to another registry class. The registry class used can be customized by setting the system property _com.netflix.servo.DefaultMonitorRegistry.registryClass_. By default a JmxMonitorRegistry will be used.
 * *JmxMonitorRegistry*: Registry that exports objects to JMX.
 
 h2. JMX Model
@@ -131,7 +131,7 @@ To publish data, a poller class is called at a regular interval and the data is 
 To collect JMX metrics you just need to create a JmxMetricPoller instance with an appropriate "ObjectName pattern":http://docs.oracle.com/javase/6/docs/api/javax/management/ObjectName.html and a filter that is used to select the counters. The poller will try to match all values with simple numeric types. Boolean data will also be collected and recorded as a 1 if the value is true and 0 if the value is false. The poller will try to recursively search CompositeType values to extract numeric data. The returned metrics will have the following tags:
 
 * *JmxDomain*: Domain used in the object name.
-* *Jmx.$\{propKey\}*: For each property in the object name a tag will be created. The tag key will be the same as the property key with a prefix of `Jmx.` and the value is the property value.
+* *Jmx.${propKey}*: For each property in the object name a tag will be created. The tag key will be the same as the property key with a prefix of _Jmx._ and the value is the property value.
 * *JmxCompositePath*: For CompositeType:http://docs.oracle.com/javase/6/docs/api/javax/management/openmbean/CompositeType.html objects this tag is added to indicate the precise value that was extracted. The path is just the key name at each level joined with a period.
 
 h2. Filtering
