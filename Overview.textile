@@ -150,6 +150,16 @@ Counters should be monotonically increasing values. If a counter value decreases
 
 h2. CloudWatch
 
+Publishing to CloudWatch can be done by sending metrics to a CloudWatchMetricObserver, for example:
+
+```java
+MetricObserver cwObserver = new CloudWatchMetricObserver(
+    "ObserverName",
+    "MyCompany/CloudWatchDomain",
+    new PropertiesCredentials(credentialsFile));
+// Setup filters and register with scheduler
+```
+
 h1. Examples
 
 Complete examples are provided as part of the source, see:
