@@ -188,6 +188,7 @@ $ mvn exec:java -Dexec.mainClass=com.netflix.servo.examples.BasicExample
 ```
 
 h2. A note on building
+
 There is a test that relies should be excluded when building. Therefore, add this option to your Maven command line when building:
 ```
 $ mvn <goal> -DexcludedGroups=aws
