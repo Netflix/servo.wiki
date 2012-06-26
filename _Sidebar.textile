@@ -1,5 +1,5 @@
 * "Sample Code":https://github.com/Netflix/servo/tree/master/servo-core/src/main/java/com/netflix/servo/examples
-* "CloudWatch Sample Code":https://github.com/Netflix/servo/tree/master/servo-cloudwatch/src/main/java/com/netflix/servo/examples
+* "CloudWatch Sample Code":https://github.com/Netflix/servo/tree/master/servo-aws/src/main/java/com/netflix/servo/examples
 * Docs
 ** "JavaDoc":http://netflix.github.com/servo/javadoc/
 ** "Annotations":https://github.com/Netflix/servo/wiki/Annotations
