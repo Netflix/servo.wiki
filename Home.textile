@@ -184,12 +184,5 @@ Complete examples are provided as part of the source, see:
 You can easily run the examples using maven, for example to run BasicExample:
 
 ```
-$ mvn exec:java -Dexec.mainClass=com.netflix.servo.examples.BasicExample
-```
-
-h2. A note on building
-
-There is a test that should be excluded when building. Therefore, add this option to your Maven command line when building:
-```
-$ mvn <goal> -DexcludedGroups=aws
+$ ./gradlew basicExample
 ```
