@@ -2,6 +2,6 @@
 * "CloudWatch Sample Code":https://github.com/Netflix/servo/tree/master/servo-aws/src/main/java/com/netflix/servo/examples
 * Docs
 ** "JavaDoc":http://netflix.github.com/servo/javadoc/
-** "Annotations":wiki/Annotations
-** "Publishing to Graphite":wiki/Publishing-to-Graphite
+** "Annotations":https://github.com/Netflix/servo/wiki/Annotations
+** "Publishing to Graphite":https://github.com/Netflix/servo/wiki/Publishing-to-Graphite
 * Contributing
