@@ -3,5 +3,5 @@
 * Docs
 ** "JavaDoc":http://netflix.github.com/servo/javadoc/
 ** "Annotations":https://github.com/Netflix/servo/wiki/Annotations
-** "Publishing to Graphite":Publishing-to-Graphite
+** "Publishing to Graphite":wiki/Publishing-to-Graphite
 * Contributing
