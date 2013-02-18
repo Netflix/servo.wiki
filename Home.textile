@@ -42,7 +42,7 @@ Server s1 = new Server();
 Monitors.registerObject("s1", s1)
 ```
 
-For complete code see the provided examples. 
+For complete code see the provided [examples](https://github.com/Netflix/servo/tree/master/servo-core/src/main/java/com/netflix/servo/examples). 
 
 h2. Annotations
 
