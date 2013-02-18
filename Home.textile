@@ -15,9 +15,7 @@ To give you an idea of how much work is involved to expose metrics to JMX using 
 
 ```java
 public class Server {
-    @MonitorId
-    private final String id;
-
+    
     @Monitor(name="Status", type=INFORMATIONAL)
     private AtomicReference<String> status = new AtomicReference<String>("UP");
 
@@ -33,10 +31,6 @@ public class Server {
     @Monitor(name="BytesOut", type=COUNTER)
     private AtomicLong bytesOut = new AtomicLong(0L);
 
-    public Server(String id) {
-        this.id = id;
-    }
-
     // ...
 }
 ```
@@ -44,18 +38,17 @@ public class Server {
 Once you have a class with annotated metrics, you must register a particular instance of it with a registry:
 
 ```java
-Server s1 = new Server("s1");
-DefaultMonitorRegistry.getInstance().registerObject(s1);
+Server s1 = new Server();
+Monitors.registerObject("s1", s1)
 ```
 
 For complete code see the provided examples. 
 
 h2. Annotations
 
-There are three annotations that can be used to mark up a class:
+There are two annotations that can be used to mark up a class:
 
-* *MonitorId*: A unique id for a given instance. This annotation is optional, but must be used if you want to have multiple instances of a class registered. The id will be added to the object name to allow users to identify a particular instance in JMX.
- * *MonitorTags*: Indicates a set of tags that should be added to all annotated fields in the class. Like MonitorId it can be set when an instance is created to allow for dynamic tags where tags provided in the Monitor annotation can only be set at compile time.
+* *MonitorTags*: Indicates a set of tags that should be added to all annotated fields in the class. Like MonitorId it can be set when an instance is created to allow for dynamic tags where tags provided in the Monitor annotation can only be set at compile time.
 * *Monitor*: This is the annotation that is used on a field or method to indicate that the value should be exposed. These values will be collected from a background thread so you should take care that the access is thread-safe. If the data source type is GAUGE or COUNTER the value must be numeric. Annotated methods should be fast and avoid potentially costly operations such as IO so that data can be collected reliably.
 
 h2. Data Source Types
