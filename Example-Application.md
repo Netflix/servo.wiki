@@ -23,3 +23,5 @@ $ grep -P '^bytesReceived\s+.*class=EchoHandler.*' /tmp/servo-example_* | tail -
 /tmp/servo-example_2013_09_03_04_02_56_790.log:bytesReceived	class=EchoHandler,type=COUNTER	2013-09-03T04:02:56.789	0.0
 /tmp/servo-example_2013_09_03_04_03_01_796.log:bytesReceived	class=EchoHandler,type=COUNTER	2013-09-03T04:03:01.795	0.0
 ```
+
+For more details have a look at the [source code](https://github.com/Netflix/servo/tree/master/servo-example/src/main/java/com/netflix/servo/example).
