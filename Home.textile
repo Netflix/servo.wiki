@@ -85,7 +85,7 @@ Metrics can be viewed using tools for accessing JMX data like "VisualVM":http://
 
 h2. Testing
 
-Unfortunately, not all of the requirements for the servo annotations cannot be checked at compile time. However, there is a simple way to check if an instance is valid that can be used in test cases, for example:
+Unfortunately, not all of the requirements for the servo annotations can be checked at compile time. However, there is a simple way to check if an instance is valid that can be used in test cases, for example:
 
 ```java
 @Test
