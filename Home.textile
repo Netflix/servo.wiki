@@ -83,17 +83,6 @@ Metrics can be viewed using tools for accessing JMX data like "VisualVM":http://
 
 !https://github.com/Netflix/servo/wiki/images/servo_visualvm.png(VisualVM screenshot)!
 
-h2. Testing
-
-Unfortunately, not all of the requirements for the servo annotations can be checked at compile time. However, there is a simple way to check if an instance is valid that can be used in test cases, for example:
-
-```java
-@Test
-public void testRouterAnnotations() {
-    AnnotationUtils.validate(new Server("s1"));
-}
-```
-
 h2. Publishing
 
 Once metrics are registered, they can be polled and published to various sources. The servo library provides three main interfaces for collecting and publishing data:
