@@ -160,8 +160,8 @@ h2. Examples
 
 Complete examples are provided as part of the source, see:
 
-* "Core examples":https://github.com/Netflix/servo/tree/master/servo-core/src/main/java/com/netflix/servo/examples
-* "CloudWatch examples":https://github.com/Netflix/servo/tree/master/servo-aws/src/main/java/com/netflix/servo/examples
+* "Core examples":https://github.com/Netflix/servo/tree/master/servo-example/src/main/java/com/netflix/servo/example
+* "Flux Capacitor":https://github.com/cfregly/fluxcapacitor -- a more realistic example using many Netflix OSS components.
 
 You can easily run the examples using maven, for example to run BasicExample:
 
