@@ -168,3 +168,7 @@ You can easily run the examples using maven, for example to run BasicExample:
 ```
 $ ./gradlew basicExample
 ```
+
+h2. Community Supported Libraries
+
+* "Stackdriver Integration":https://github.com/StudyBlue/servo-stackdriver -- "StudyBlue":https://github.com/StudyBlue maintain a library that enables publishing custom Servo metrics to "Stackdriver":http://www.stackdriver.com/.
