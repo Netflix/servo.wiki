@@ -1,8 +1,6 @@
-Generating Metrics with Servo
-=============================
+# Generating Metrics with Servo
 
-Metrics and Monitors
---------------------
+## Metrics and Monitors
 
 A `Monitor` in servo has a configuration (`MonitorConfig`) and a way to get its
 current value. The configuration is just a set of key=value pairs that uniquely
@@ -18,8 +16,7 @@ attributes for a metric were encoded in the name then it would be required to
 create and maintain fragile regular expressions (and in many cases the desired
 aggregation would be impossible to achieve.)
 
-Monitor Types
--------------
+## Monitor Types
 
 ### Basic types
 
@@ -374,11 +371,9 @@ becomes very useful when you want to create your own. In particular if you want
 to return a variable set of Monitors at runtime this is how to do it.
 DynamicCounter / DynamicTimer are implemented using this feature.
 
-Registration of Metrics
------------------------
+# Registration of Metrics
 
-In servo all monitors need to be registered to be reported.  One critically
-important thing to remember is that they need to be registered exactly once.  Some types of monitors, such as DynamicCounters, will handle registration automatically.
+In servo all monitors need to be registered to be reported.  One critically important thing to remember is that they need to be registered exactly once.  A few utility classes, such as DynamicCounters, are provided that will handle creation and registration of monitors automatically.
 
 The main ways to achieve this:
 
@@ -551,8 +546,7 @@ time the counter is incremented. Using the helper class method is a more
 performant way to achieve this, but extra care has to be taken to only create
 needed monitors since they won't be expired after periods of inactivity.
 
-Polling Intervals
------------------
+# Polling Intervals
 
 The previous section explained that all monitors need to be registered. Their
 values are polled at regular intervals. These are called Polling Intervals. At
