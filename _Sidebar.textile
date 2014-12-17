@@ -1,3 +1,4 @@
+* Getting Started
 * "Sample Code":https://github.com/Netflix/servo/tree/master/servo-example/src/main/java/com/netflix/servo/example
 * CloudWatch Sample Code
 * Docs
