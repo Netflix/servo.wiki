@@ -1,6 +1,6 @@
 h2. Introduction
 
-In this configuration, Servo functions as a replacement for "StatsD":https://github.com/etsy/statsd in Java code.
+In this configuration, Servo fulfills a feature set similar to "StatsD":https://github.com/etsy/statsd.
 
 h2. Initial Graphite Setup
 
