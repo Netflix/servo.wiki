@@ -6,5 +6,5 @@
 ** "Annotations":https://github.com/Netflix/servo/wiki/Annotations
 ** "Example Application":https://github.com/Netflix/servo/wiki/Example-Application
 ** "Publishing to Graphite":https://github.com/Netflix/servo/wiki/Publishing-to-Graphite
-* Contributing
+* [[Contributing]]
 * [[End-to-End Examples]]
