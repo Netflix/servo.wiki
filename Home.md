@@ -168,7 +168,7 @@ Complete examples are provided as part of the source, see:
 You can easily run the examples using maven, for example to run BasicExample:
 
 ```
-$ ./gradlew basicExample
+$ ./gradlew :servo-example:run
 ```
 
 ## Community Supported Libraries
