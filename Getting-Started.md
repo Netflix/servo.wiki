@@ -222,7 +222,7 @@ was under (or equal to) 50ms, between 51-500ms, and above 500ms.
 public class Server {
     private final Timer bucketTimer = new BucketTimer(
         MonitorConfig.builder("getRecommendations").build(), 
-        BucketConfig.builder()
+        new BucketConfig.Builder()
             .withTimeUnit(TimeUnit.MILLISECONDS)
             .withBuckets(new long[] { 50, 500 })
             .build());
