@@ -6,12 +6,9 @@ Indicates a field or method should be collected for monitoring. The attributes a
 | name | String | A name for what you are monitoring. |
 | description | String | A description of what the monitor does. |
 | type | Enum (DataSourceType) | The type for the value. The three supported types are GAUGE, COUNTER, and INFORMATIONAL. All metrics should be either GAUGE or COUNTER, other non-numeric values that might be useful for debugging should be INFORMATIONAL. A gauge is a numeric value that can be sampled to get the current value. A counter is a non-decreasing numeric type that can be converted into a rate of change for a given period by comparing multiple samples. |
-| tags | String[] | An array of key, value pairs to help identify and filter this monitor.  Format is key=value everything before the first "=" will be parsed as the key. |
-
 ```java
 @Monitor(name="UpdateCount", type= DataSourceType.COUNTER,
-         description="Total number of update operations."
-         tags={})
+         description="Total number of update operations.")
 protected final AtomicInteger updateCount = new AtomicInteger(0);
 ```
 
